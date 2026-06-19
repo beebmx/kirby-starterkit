@@ -1,10 +1,12 @@
 <?php
 
 use Beebmx\KirbyEnv;
+use Kirby\Http\Cookie;
 
 require_once 'helpers.php';
 
 KirbyEnv::load(dirname(__DIR__, 2));
+Cookie::$key = env('KIRBY_KEY');
 
 return [
     'debug' => env('KIRBY_DEBUG', false),
@@ -14,6 +16,7 @@ return [
     'api' => ['routes' => require __DIR__.'/api.php'],
     'auth' => require __DIR__.'/auth.php',
     'cache' => require __DIR__.'/cache.php',
+    'content' => require __DIR__.'/content.php',
     'email' => require __DIR__.'/email.php',
     'hooks' => require __DIR__.'/hooks.php',
     'panel' => require __DIR__.'/panel.php',

@@ -10,14 +10,15 @@
         "app-dev": "cd site/plugins/app && npm run dev",
         "app-serve": "cd site/plugins/app && npm run serve",
         "app-setup": "cd site/plugins/app && npm run setup",
+        "app-update": "cd site/plugins/app && npm update",
         "app": "cd site/plugins/app && npm run build"
     },
     "devDependencies": {
         "@shufo/prettier-plugin-blade": "^1.10",
-        "laravel-vite-plugin": "^2.0",
+        "laravel-vite-plugin": "^3.0",
         "prettier": "^3.0",
         "prettier-plugin-tailwindcss": "^0.6",
-        "vite": "^7.0"
+        "vite": "^8.0"
     },
     "dependencies": {
         "@tailwindcss/typography": "^0.5",
