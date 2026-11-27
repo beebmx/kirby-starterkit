@@ -1,0 +1,7 @@
+name: Example
+icon: box
+
+fields:
+  text:
+    type: writer
+    inline: true

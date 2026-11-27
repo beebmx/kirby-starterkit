@@ -7,7 +7,6 @@
     "site/plugins/kirby-blade",
     "site/plugins/kirby-courier",
     "site/plugins/kirby-email-plus",
-    "site/plugins/kirby-enum",
     "site/plugins/kirby-env",
     "site/plugins/kirby-scheduler",
     "site/plugins/kirby-sign"

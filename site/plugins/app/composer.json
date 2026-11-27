@@ -11,7 +11,13 @@
 		}
 	],
 	"require": {
-		"getkirby/composer-installer": "^1.1"
+		"php": "^8.4",
+		"getkirby/composer-installer": "^1.2"
+	},
+	"extra": {
+		"kirby": {
+			"compatible": "^6.0"
+		}
 	},
 	"config": {
 		"allow-plugins": {

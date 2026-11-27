@@ -1,5 +1,3 @@
-import './bootstrap';
-
 // Uncomment if you need Alpine.js
 // import Alpine from 'alpinejs'
 // import example from './components/AlpineExample'
@@ -7,9 +5,7 @@ import './bootstrap';
 // window.Alpine = Alpine
 // Alpine.start()
 
-// Uncomment if you need Vue
-// window.Vue = require('vue');
-// Vue.component('example', require('./components/Example.vue').default);
-// new Vue({
-//     el: '#app'
-// });
+// Uncomment if you need Vue (npm i vue @vitejs/plugin-vue and add vue() to vite.config.js)
+// import { createApp } from 'vue'
+// import VueExample from './components/VueExample.vue'
+// createApp({}).component('vue-example', VueExample).mount('#app')

@@ -1,40 +1,43 @@
-title: Sitio
+title: Site
+
+# Fields are defined once and placed by name in the layout below
+fields:
+
+  pages:
+    label: Pages
+    type: pagelist
+
+  settingsLine:
+    type: line
+
+  files:
+    label: Files
+    type: filelist
+
 tabs:
 
   # Pages
   pages:
-    label:
-      es: Páginas
-      en: Pages
+    label: Pages
     icon: dashboard
-    sections:
-
-      # Pages
-      pages:
-        headline: Pages
-        type: pages
+    fields:
+      - pages
 
   # Settings
   settings:
-    label:
-      es: Configuration
-      en: Settings
+    label: Settings
     icon: settings
     columns:
 
       # Settings/Content
       content:
-        type: fields
         width: 2/3
         fields:
-
-          settingsLine:
-            type: line
+          - settingsLine
 
       # Settings/Sidebar
       sidebar:
-        sticky: true
         width: 1/3
-        sections:
-          files:
-            type: files
+        sticky: true
+        fields:
+          - files

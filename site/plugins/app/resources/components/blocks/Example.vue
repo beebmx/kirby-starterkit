@@ -1,19 +1,19 @@
 <script setup>
+  const emit = defineEmits(['open', 'update'])
   const props = defineProps({
-    content: Object,
-    disabled: Boolean,
-    endpoints: Object,
-    fieldset: Object,
-    id: String,
-    isHidden: Boolean,
-    type: String,
+    content: { type: Object, default: () => ({}) },
+    fieldset: { type: Object, default: () => ({}) },
   })
 </script>
 
 <template>
-  <div></div>
+  <section class="k-block-type-Example" @dblclick="emit('open')">
+    <!-- * -->
+  </section>
 </template>
 
 <style scoped>
-  /**/
+  .k-block-type-Example {
+    /**/
+  }
 </style>

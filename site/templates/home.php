@@ -1,8 +1,13 @@
 <?php
+
+use Kirby\Cms\App;
+use Kirby\Cms\Page;
+use Kirby\Cms\Site;
+
 /**
- * @var Kirby\Cms\App $kirby
- * @var Kirby\Cms\Page $page
- * @var Kirby\Cms\Site $site
+ * @var App $kirby
+ * @var Page $page
+ * @var Site $site
  */
 ?>
 <h1><?php echo $page->title()->html() ?></h1>

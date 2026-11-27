@@ -8,7 +8,6 @@
     "prod": "npm run build",
     "production": "npm run build",
     "app-dev": "cd site/plugins/app && npm run dev",
-    "app-serve": "cd site/plugins/app && npm run serve",
     "app-setup": "cd site/plugins/app && npm run setup",
     "app-update": "cd site/plugins/app && npm update",
     "app": "cd site/plugins/app && npm run build"
@@ -24,8 +23,9 @@
     "@tailwindcss/typography": "^0.5",
     "@tailwindcss/vite": "^4.0",
     "alpinejs": "^3.0",
-    "axios": "^1.10",
-    "lodash": "^4.0",
     "tailwindcss": "^4.0"
+  },
+  "overrides": {
+    "postcss-selector-parser": "^7.0"
   }
 }

@@ -1,6 +1,6 @@
 <?php
 
-use Beebmx\KirbScheduler\Facades\Schedule;
+use Beebmx\KirbyScheduler\Facades\Schedule;
 
 Schedule::call(function () {
     //

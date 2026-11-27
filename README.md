@@ -1,59 +1,99 @@
-# Quick Start
+# Kirby Starter Kit
 
-The easiest way to get started is to install it via [Herd](https://herd.laravel.com/new/beebmx/kirby-starterkit) with the `Custom Starter Kit` interface or through the command line with laravel's installer:
+A starting point for building websites with [Kirby 6](https://getkirby.com), with Blade templates, Vite, Tailwind CSS and a set of plugins already set up.
+
+## Requirements
+
+- PHP 8.4+
+- Composer 2
+- Node.js 24+ (required by `kirbyup` 4 to build Panel plugins)
+
+## Installation
+
+The easiest way to get started is [Herd](https://herd.laravel.com/new/beebmx/kirby-starterkit), using the `Custom Starter Kit` option, or the Laravel installer:
 
 ```sh
 laravel new project-name --using=beebmx/kirby-starterkit
 ```
 
-You can also use the traditional way of cloning the repository and installing the dependencies manually. This is a good option if you want to customize the installation or if you are not using Herd.
+Or clone the repository and install the dependencies yourself:
 
 ```sh
-git clone git@github.com:beebmx/kirby-starterkit.git
-cd kirby-starterkit
+git clone git@github.com:beebmx/kirby-starterkit.git project-name
+cd project-name
 cp .env.example .env
 composer install
 npm install
-npm run production
+npm run build
+npm run app-setup
 ```
 
-If you need to create a plugin, you can use the following command:
+Then:
 
-```sh
-composer create-project getkirby/pluginkit site/plugins/plugin-name dev-4-panel --remove-vcs
+1. Point your web server's document root to `public/`.
+2. In `.env`, set `APP_URL` and a random `KIRBY_KEY` (for example `php -r "echo bin2hex(random_bytes(32));"`). Kirby uses it to sign cookies and content.
+3. Open `/panel` to create the first user. Kirby only allows this on a local environment; on a server, set `KIRBY_INSTALL=true` while you create it, then set it back to `false`.
+
+## What's included
+
+- **Kirby 6** with the Panel and a minimal site and page blueprint.
+- **Blade templates** in `site/templates`, with an `<x-layout>` component (`app/View/Components/Layout.php`).
+- **Vite**, **Tailwind CSS 4** (with the typography plugin) and optional **Alpine.js** in `resources/`.
+- **A Panel plugin** in `site/plugins/app` (Vue 3 + `kirbyup` 4).
+- **Pest 5**, **Pint** and **Prettier** (with Blade and Tailwind plugins).
+
+Plugins:
+
+| Package                                                        | Purpose                                                     |
+| -------------------------------------------------------------- | ----------------------------------------------------------- |
+| [kirby-blade](https://github.com/beebmx/kirby-blade)           | Laravel Blade templates for Kirby                           |
+| [kirby-courier](https://github.com/beebmx/kirby-courier)       | Email messages and notifications, also used for login codes |
+| [kirby-email-plus](https://github.com/beebmx/kirby-email-plus) | Extra email services (Mailgun, Resend) on Kirby's email API |
+| [kirby-env](https://github.com/beebmx/kirby-env)               | `.env` support                                              |
+| [kirby-scheduler](https://github.com/beebmx/kirby-scheduler)   | Scheduled tasks, defined in `site/config/tasks.php`         |
+| [kirby-sign](https://github.com/beebmx/kirby-sign)             | Signed URLs                                                 |
+
+## Project structure
+
+```
+app/          PHP classes (App\ namespace), e.g. Blade components
+content/      Kirby content
+public/       Web root: index.php, built assets and media
+resources/    CSS and JavaScript for the site, built by Vite
+site/         Blueprints, config, plugins, snippets and templates
+storage/      Accounts, cache, logs, sessions, license and compiled views
+tests/        Pest tests
 ```
 
-**Kirby: the CMS that adapts to any project, loved by developers and editors alike.**
-The Starterkit is a full-blown Kirby installation with a lot of example content, blueprints, templates and more.
-It is ideal for new users to explore many of Kirby's options and get to know the Panel.
+Configuration is split by topic in `site/config/` and read from `.env`.
 
-You can learn more about Kirby at [getkirby.com](https://getkirby.com).
+## Development
 
-### Try Kirby for free
+| Command             | Description                                     |
+| ------------------- | ----------------------------------------------- |
+| `npm run dev`       | Vite dev server with hot reload                 |
+| `npm run build`     | Production build of the site assets             |
+| `npm run app-dev`   | Panel plugin dev server with HMR                |
+| `npm run app`       | Production build of the Panel plugin            |
+| `npm run app-setup` | Install the Panel plugin dependencies and build |
+| `composer test`     | Run the Pest test suite                         |
+| `vendor/bin/pint`   | Format PHP code                                 |
 
-You can try Kirby and the Starterkit on your local machine or on a test server as long as you need to make sure it is the right tool for your next project. … and when you’re convinced, [buy your license](https://getkirby.com/buy).
+`composer test` and `vendor/bin/pest` are equivalent. Kirby's `e()` and `dump()` helpers clash with Laravel's, but kirby-blade disables them before Kirby loads, so no extra setup is needed. To keep that working, leave `KIRBY_HELPER_E` set to `false` in `public/index.php`.
 
-### Get going
+### Panel plugin
 
-Read our guide on [how to get started with Kirby](https://getkirby.com/docs/guide/quickstart).
+`site/plugins/app` is a ready-to-use Panel plugin. Its sources live in `site/plugins/app/resources` and build to `index.js` and `index.css`. The dev server creates an `index.dev.js`: never ship it.
 
-If you are familiar with Git, you can clone Kirby's Starterkit repository from Github.
+Vue is provided by the Panel through an import map: import from `vue`, never bundle your own copy.
 
-    git clone git@github.com:beebmx/kirby-starterkit.git
+## License
 
-## What's Kirby?
+Kirby is commercial software: you can try it locally for free, but you need a [license](https://getkirby.com/buy) to publish a site. See the [license agreement](https://getkirby.com/license).
 
--   **[getkirby.com](https://getkirby.com)** – Get to know the CMS.
--   **[Try it](https://getkirby.com/try)** – Take a test ride with our online demo. Or download one of our kits to get started.
--   **[Documentation](https://getkirby.com/docs/guide)** – Read the official guide, reference and cookbook recipes.
--   **[Issues](https://github.com/getkirby/kirby/issues)** – Report bugs and other problems.
--   **[Feedback](https://feedback.getkirby.com)** – You have an idea for Kirby? Share it.
--   **[Forum](https://forum.getkirby.com)** – Whenever you get stuck, don't hesitate to reach out for questions and support.
--   **[Discord](https://chat.getkirby.com)** – Hang out and meet the community.
--   **[YouTube](https://youtube.com/kirbyCasts)** - Watch the latest video tutorials visually with Bastian.
--   **[Mastodon](https://mastodon.social/@getkirby)** – Spread the word.
--   **[Bluesky](https://bsky.app/profile/getkirby.com)** – Tell a friend.
----
+## Resources
 
-© 2009 Bastian Allgeier
-[getkirby.com](https://getkirby.com) · [License agreement](https://getkirby.com/license)
+- [Kirby documentation](https://getkirby.com/docs/guide)
+- [Kirby 6 release notes](https://getkirby.com/releases/6)
+- [kirbyup documentation](https://kirbyup.getkirby.com)
+- [Kirby forum](https://forum.getkirby.com)

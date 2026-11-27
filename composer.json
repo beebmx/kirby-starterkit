@@ -20,20 +20,19 @@
         "source": "https://github.com/beebmx/kirby-starterkit"
     },
     "require": {
-        "php": "^8.3",
-        "getkirby/cms": "^5.0",
-        "beebmx/kirby-blade": "^6.0",
-        "beebmx/kirby-courier": "^1.0",
-        "beebmx/kirby-email-plus": "^1.1",
-        "beebmx/kirby-enum": "^1.0",
-        "beebmx/kirby-env": "^5.0",
-        "beebmx/kirby-scheduler": "^1.0",
-        "beebmx/kirby-sign": "^1.0"
+        "php": "^8.4",
+        "getkirby/cms": "^6.0",
+        "beebmx/kirby-blade": "^7.1",
+        "beebmx/kirby-courier": "^2.0",
+        "beebmx/kirby-email-plus": "^2.0",
+        "beebmx/kirby-env": "^6.0",
+        "beebmx/kirby-scheduler": "^2.0",
+        "beebmx/kirby-sign": "^2.0"
     },
     "require-dev": {
         "spatie/ray": "^1.0",
         "laravel/pint": "^1.0",
-        "pestphp/pest": "^4.0"
+        "pestphp/pest": "^5.0"
     },
     "autoload": {
         "psr-4": {
@@ -49,14 +48,7 @@
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
         ],
-        "test": [
-            "php tests/helpers.php",
-            "vendor/bin/pest"
-        ],
-        "pest-init": [
-            "php tests/helpers.php",
-            "vendor/bin/pest --init"
-        ]
+        "test": "vendor/bin/pest"
     },
     "config": {
         "optimize-autoloader": true,

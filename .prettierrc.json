@@ -1,5 +1,4 @@
 {
-  "endWithNewLine": true,
   "tabWidth": 2,
   "plugins": ["prettier-plugin-blade", "prettier-plugin-tailwindcss"],
   "overrides": [
