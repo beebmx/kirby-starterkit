@@ -13,7 +13,8 @@
     "app": "cd site/plugins/app && npm run build"
   },
   "devDependencies": {
-    "laravel-vite-plugin": "^3.0",
+    "fontaine": "^1.1",
+    "laravel-vite-plugin": "^3.2",
     "prettier": "^3.9",
     "prettier-plugin-blade": "^3.2",
     "prettier-plugin-tailwindcss": "^0.8",
@@ -27,5 +28,8 @@
   },
   "overrides": {
     "postcss-selector-parser": "^7.0"
+  },
+  "allowScripts": {
+    "fsevents": false
   }
 }
