@@ -3,7 +3,7 @@
 return [
     'trials' => env('AUTH_TRIALS', 10),
     'timeout' => env('AUTH_TIMEOUT', 3600), // 1 hour
-    'challenges' => ['webauthn', 'totp', 'courier', 'email'],
+    'challenges' => ['webauthn', 'totp', 'courier'],
     'methods' => ['password', 'password-reset'],
     'challenge' => [
         'timeout' => env('AUTH_CHALLENGE_TIMEOUT', 600), // 10 minutes
