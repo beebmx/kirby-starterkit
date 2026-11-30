@@ -27,7 +27,8 @@
         "beebmx/kirby-email-plus": "^2.0",
         "beebmx/kirby-env": "^6.0",
         "beebmx/kirby-scheduler": "^2.0",
-        "beebmx/kirby-sign": "^2.0"
+        "beebmx/kirby-sign": "^2.0",
+        "getkirby/cli": "^2.1"
     },
     "require-dev": {
         "spatie/ray": "^1.0",
@@ -48,7 +49,8 @@
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
         ],
-        "test": "vendor/bin/pest"
+        "test": "vendor/bin/pest",
+        "kirby": "vendor/bin/kirby"
     },
     "config": {
         "optimize-autoloader": true,
