@@ -23,6 +23,7 @@ git clone git@github.com:beebmx/kirby-starterkit.git project-name
 cd project-name
 cp .env.example .env
 composer install
+php kirby key:generate --env
 npm install
 npm run build
 npm run app-setup
@@ -31,7 +32,7 @@ npm run app-setup
 Then:
 
 1. Point your web server's document root to `public/`.
-2. In `.env`, set `APP_URL` and a random `KIRBY_KEY` (for example `php -r "echo bin2hex(random_bytes(32));"`). Kirby uses it to sign cookies and content.
+2. In `.env`, set `APP_URL`. `KIRBY_KEY` is generated for you when the project is created with Herd, the Laravel installer or `composer create-project`; run `php kirby key:generate --env` to generate a new one. Kirby uses it to sign cookies and content.
 3. Open `/panel` to create the first user. Kirby only allows this on a local environment; on a server, set `KIRBY_INSTALL=true` while you create it, then set it back to `false`.
 
 ## What's included
