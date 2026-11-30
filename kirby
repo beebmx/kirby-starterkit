@@ -1,0 +1,26 @@
+#!/usr/bin/env php
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Kirby CLI
+|--------------------------------------------------------------------------
+|
+| Run Kirby CLI commands from the project root:
+|
+|     php kirby {command}
+|
+| This file only forwards to Composer's vendor/bin/kirby proxy, so the
+| getkirby/cli package stays in charge and updates with `composer update`.
+|
+*/
+
+$kirby = __DIR__.'/vendor/bin/kirby';
+
+if (! is_file($kirby)) {
+    fwrite(STDERR, 'The Kirby CLI is not installed. Run `composer install` first.'.PHP_EOL);
+
+    exit(1);
+}
+
+require $kirby;

@@ -58,6 +58,7 @@ Plugins:
 ```
 app/          PHP classes (App\ namespace), e.g. Blade components
 content/      Kirby content
+kirby         Kirby CLI entry point (php kirby {command})
 public/       Web root: index.php, built assets and media
 resources/    CSS and JavaScript for the site, built by Vite
 site/         Blueprints, config, plugins, snippets and templates
@@ -78,8 +79,20 @@ Configuration is split by topic in `site/config/` and read from `.env`.
 | `npm run app-setup` | Install the Panel plugin dependencies and build |
 | `composer test`     | Run the Pest test suite                         |
 | `vendor/bin/pint`   | Format PHP code                                 |
+| `php kirby`         | List the Kirby CLI commands                     |
 
 `composer test` and `vendor/bin/pest` are equivalent. Kirby's `e()` and `dump()` helpers clash with Laravel's, but kirby-blade disables them before Kirby loads, so no extra setup is needed. To keep that working, leave `KIRBY_HELPER_E` set to `false` in `public/index.php`.
+
+### Kirby CLI
+
+Run [Kirby CLI](https://github.com/getkirby/cli) commands with `php kirby {command}`:
+
+```bash
+php kirby make:blueprint article
+php kirby clear:cache
+```
+
+The `kirby` file in the project root only forwards to `vendor/bin/kirby`, so the CLI updates with `composer update`. `composer kirby` and `vendor/bin/kirby` do the same thing.
 
 ### Panel plugin
 

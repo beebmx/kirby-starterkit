@@ -3,7 +3,6 @@
 
 Icon
 .DS_Store
-/kirby
 /storage/*.key
 /vendor
 /node_modules
